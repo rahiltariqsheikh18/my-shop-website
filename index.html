@@ -1,608 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajaz Electrical Engg Shop Watergam</title>
 
-    <title>Ajaz Electrical Shop Watergam</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #222;
-        }
+header {
+    background: linear-gradient(135deg, #0f172a, #2563eb);
+    color: white;
+    padding: 35px 15px;
+    text-align: center;
+}
 
-        header {
-            background: #102a43;
-            color: white;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
 
-        header h1 {
-            font-size: 26px;
-        }
+header p {
+    margin: 8px;
+}
 
-        header span {
-            color: #ffcc00;
-        }
+nav {
+    background: #facc15;
+    padding: 14px;
+    text-align: center;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-            font-weight: bold;
-        }
+nav a {
+    color: #111827;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 10px;
+}
 
-        nav a:hover {
-            color: #ffcc00;
-        }
+section {
+    padding: 30px 15px;
+}
 
-        .hero {
-            background: linear-gradient(135deg, #102a43, #1d70a2);
-            color: white;
-            text-align: center;
-            padding: 65px 20px;
-        }
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #1d4ed8;
+}
 
-        .hero h2 {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
+.search-box {
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 25px;
-        }
+.search-box input {
+    width: 90%;
+    max-width: 450px;
+    padding: 13px;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+    font-size: 16px;
+}
 
-        .hero button {
-            background: #ffcc00;
-            color: #102a43;
-            border: none;
-            padding: 14px 25px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-        }
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
 
-        .section {
-            padding: 40px 20px;
-            text-align: center;
-        }
+.card {
+    background: white;
+    padding: 22px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000015;
+}
 
-        .section h2 {
-            font-size: 30px;
-            margin-bottom: 25px;
-            color: #102a43;
-        }
+.card .emoji {
+    font-size: 45px;
+}
 
-        .search-box {
-            width: 90%;
-            max-width: 500px;
-            padding: 13px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
-            margin-bottom: 25px;
-        }
+.card h3 {
+    margin: 12px 0;
+    color: #0f172a;
+}
 
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            max-width: 1100px;
-            margin: auto;
-        }
+.card p {
+    margin: 10px 0;
+    color: #64748b;
+}
 
-        .product {
-            background: white;
-            padding: 25px 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-            transition: 0.3s;
-        }
+.price {
+    font-size: 23px;
+    color: #16a34a;
+    font-weight: bold;
+    margin: 15px 0;
+}
 
-        .product:hover {
-            transform: translateY(-5px);
-        }
+.btn {
+    display: inline-block;
+    padding: 11px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    background: #16a34a;
+}
 
-        .product .emoji {
-            font-size: 55px;
-            margin-bottom: 15px;
-        }
+.btn-blue {
+    background: #2563eb;
+}
 
-        .product h3 {
-            color: #102a43;
-            margin-bottom: 10px;
-        }
+.about {
+    background: #dbeafe;
+    text-align: center;
+    border-radius: 15px;
+    margin: 15px;
+}
 
-        .product p {
-            color: #666;
-            margin-bottom: 15px;
-        }
+footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
 
-        .product button {
-            background: #102a43;
-            color: white;
-            border: none;
-            padding: 11px 18px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+footer p {
+    margin: 10px;
+}
 
-        .product button:hover {
-            background: #1d70a2;
-        }
-
-        .cart {
-            background: white;
-            max-width: 700px;
-            margin: auto;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-        }
-
-        #cartItems {
-            margin: 20px 0;
-            text-align: left;
-        }
-
-        .cart-item {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .order-btn {
-            background: #25D366;
-            color: white;
-            border: none;
-            padding: 14px 20px;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .contact {
-            background: #e5edf5;
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        .contact h2 {
-            color: #102a43;
-            margin-bottom: 20px;
-        }
-
-        .contact p {
-            font-size: 17px;
-            margin: 12px;
-        }
-
-        footer {
-            background: #102a43;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
-
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            header h1 {
-                font-size: 22px;
-            }
-
-            nav a {
-                display: inline-block;
-                margin: 8px;
-            }
-
-            .hero h2 {
-                font-size: 28px;
-            }
-        }
-    </style>
+.floating {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    z-index: 999;
+    background: #25D366;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>⚡ Ajaz <span>Electrical Shop</span></h1>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#products">Products</a>
-        <a href="#cart">Cart</a>
-        <a href="#contact">Contact</a>
-    </nav>
+    <h1>⚡ Ajaz Electrical Engg Shop</h1>
+    <p>Watergam, Handwara, Jammu & Kashmir</p>
+    <p>Your Trusted Electrical Store</p>
+    <p>Quality Products | Best Service</p>
 </header>
 
-<section class="hero" id="home">
-    <h2>Welcome to Ajaz Electrical Shop</h2>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
 
-    <p>
-        Your Trusted Electrical Shop in Watergam
+<section id="home">
+    <h2>Welcome to Our Electrical Shop</h2>
+    <p style="text-align:center;">
+        We provide electrical items, wires, lights, fans,
+        switches and other electrical accessories.
     </p>
+</section>
 
+<section id="products">
+
+<h2>🛒 Our Electrical Products</h2>
+
+<div class="search-box">
+    <input type="text" id="search"
+    placeholder="Search products...">
+</div>
+
+<div class="products" id="productList">
+
+<div class="card">
+    <div class="emoji">💡</div>
+    <h3>LED Bulb</h3>
+    <p>Energy Saving LED Light</p>
+    <div class="price">₹120</div>
+    <a class="btn order" href="#">Order on WhatsApp</a>
+</div>
+
+<div class="card">
+    <div class="emoji">🌀</div>
+    <h3>Ceiling Fan</h3>
+    <p>High Quality Electric Fan</p>
+    <div class="price">₹1,800</div>
+    <a class="btn order" href="#">Order on WhatsApp</a>
+</div>
+
+<div class="card">
+    <div class="emoji">🔌</div>
+    <h3>Electrical Switch</h3>
+    <p>Quality Switches</p>
+    <div class="price">₹80</div>
+    <a class="btn order" href="#">Order on WhatsApp</a>
+</div>
+
+<div class="card">
+    <div class="emoji">⚡</div>
+    <h3>Electric Wire</h3>
+    <p>Electrical Wire - Sample coil price</p>
+    <div class="price">₹950</div>
+    <a class="btn order" href="#">Order on WhatsApp</a>
+</div>
+
+<div class="card">
+    <div class="emoji">🔋</div>
+    <h3>MCB</h3>
+    <p>Electrical Safety Protection</p>
+    <div class="price">₹250</div>
+    <a class="btn order" href="#">Order on WhatsApp</a>
+</div>
+
+<div class="card">
+    <div class="emoji">🔧</div>
+    <h3>Socket</h3>
+    <p>Electrical Plug Socket</p>
+    <div class="price">₹150</div>
+    <a class="btn order" href="#">Order on WhatsApp</a>
+</div>
+
+</div>
+</section>
+
+<section id="about" class="about">
+    <h2>About Our Shop</h2>
     <p>
-        Quality Electrical Products for Your Home and Business
+        Ajaz Electrical Engg Shop Watergam is your local
+        electrical shop for electrical items and accessories.
+        We aim to provide quality products and good service.
     </p>
-
-    <button onclick="document.getElementById('products').scrollIntoView()">
-        Explore Products
-    </button>
 </section>
 
-<section class="section" id="products">
+<section id="contact">
+    <h2>📞 Contact Us</h2>
 
-    <h2>Our Electrical Products</h2>
+    <div style="text-align:center;">
+        <p><b>Shop:</b> Ajaz Electrical Engg Shop Watergam</p>
+        <p><b>Address:</b> Watergam, Handwara, Jammu & Kashmir</p>
+        <p><b>Phone:</b> +91 6005303993</p>
 
-    <input
-        type="text"
-        id="search"
-        class="search-box"
-        placeholder="Search electrical products..."
-        oninput="searchProducts()"
-    >
+        <a class="btn"
+        href="tel:+916005303993">
+        📞 Call Now
+        </a>
 
-    <div class="products" id="productList">
-
-        <div class="product" data-name="led lights bulbs">
-            <div class="emoji">💡</div>
-            <h3>LED Lights & Bulbs</h3>
-            <p>Energy-efficient lighting solutions.</p>
-            <button onclick="addToCart('LED Lights & Bulbs')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="electric fans ceiling">
-            <div class="emoji">🌀</div>
-            <h3>Electric Fans</h3>
-            <p>Ceiling and other electric fans.</p>
-            <button onclick="addToCart('Electric Fans')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="electrical wires cables">
-            <div class="emoji">🔌</div>
-            <h3>Wires & Cables</h3>
-            <p>Electrical wiring and cables.</p>
-            <button onclick="addToCart('Wires & Cables')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="switches sockets">
-            <div class="emoji">🔘</div>
-            <h3>Switches & Sockets</h3>
-            <p>Home electrical switches and sockets.</p>
-            <button onclick="addToCart('Switches & Sockets')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="mcb circuit breakers">
-            <div class="emoji">⚡</div>
-            <h3>MCB & Circuit Breakers</h3>
-            <p>Electrical protection products.</p>
-            <button onclick="addToCart('MCB & Circuit Breakers')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="extension boards">
-            <div class="emoji">🔋</div>
-            <h3>Extension Boards</h3>
-            <p>Power extension boards.</p>
-            <button onclick="addToCart('Extension Boards')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="holders">
-            <div class="emoji">💡</div>
-            <h3>Bulb Holders</h3>
-            <p>Different types of electrical holders.</p>
-            <button onclick="addToCart('Bulb Holders')">
-                Add to Cart
-            </button>
-        </div>
-
-        <div class="product" data-name="electrical accessories">
-            <div class="emoji">🧰</div>
-            <h3>Electrical Accessories</h3>
-            <p>Various electrical accessories.</p>
-            <button onclick="addToCart('Electrical Accessories')">
-                Add to Cart
-            </button>
-        </div>
-
+        <a class="btn btn-blue"
+        href="https://www.google.com/maps/search/?api=1&query=Ajaz+Electrical+Engg+Shop+Watergam+Handwara"
+        target="_blank">
+        📍 Find Shop
+        </a>
     </div>
-
-</section>
-
-<section class="section" id="cart">
-
-    <h2>🛒 Your Shopping Cart</h2>
-
-    <div class="cart">
-
-        <h3>Selected Products</h3>
-
-        <div id="cartItems">
-            Your cart is empty.
-        </div>
-
-        <button class="order-btn" onclick="orderWhatsApp()">
-            Order on WhatsApp
-        </button>
-
-    </div>
-
-</section>
-
-<section class="contact" id="contact">
-
-    <h2>Contact Ajaz Electrical Shop</h2>
-
-    <p>📍 Location: Watergam, Jammu & Kashmir</p>
-
-    <p>⚡ Shop Name: Ajaz Electrical Shop Watergam</p>
-
-    <p>🛍️ Visit our shop for electrical products.</p>
-
-    <p>📞 Contact us for product prices and availability.</p>
-
 </section>
 
 <footer>
-
-    <p>
-        © 2026 Ajaz Electrical Shop Watergam
-    </p>
-
-    <p>
-        All Rights Reserved.
-    </p>
-
+    <p>⚡ Ajaz Electrical Engg Shop Watergam</p>
+    <p>Watergam, Handwara, Jammu & Kashmir</p>
+    <p>© 2026 All Rights Reserved</p>
 </footer>
 
+<a class="floating"
+href="https://wa.me/916005303993"
+target="_blank">
+💬 WhatsApp
+</a>
+
 <script>
 
-    let cart = [];
+// Product Search
+document.getElementById("search").addEventListener("input", function() {
 
-    function addToCart(productName) {
+    let searchValue = this.value.toLowerCase();
 
-        let existingProduct = cart.find(
-            item => item.name === productName
-        );
+    let cards = document.querySelectorAll(".card");
 
-        if (existingProduct) {
-            existingProduct.quantity++;
-        } else {
-            cart.push({
-                name: productName,
-                quantity: 1
-            });
-        }
+    cards.forEach(function(card) {
 
-        displayCart();
+        let productName = card.innerText.toLowerCase();
 
-        alert(productName + " added to your cart!");
-    }
-
-    function displayCart() {
-
-        let cartItems = document.getElementById("cartItems");
-
-        if (cart.length === 0) {
-            cartItems.innerHTML = "Your cart is empty.";
-            return;
-        }
-
-        cartItems.innerHTML = "";
-
-        cart.forEach((item, index) => {
-
-            let div = document.createElement("div");
-
-            div.className = "cart-item";
-
-            let name = document.createElement("span");
-            name.textContent =
-                item.name + " × " + item.quantity;
-
-            let removeButton = document.createElement("button");
-            removeButton.textContent = "Remove";
-
-            removeButton.onclick = function() {
-                cart.splice(index, 1);
-                displayCart();
-            };
-
-            div.appendChild(name);
-            div.appendChild(removeButton);
-
-            cartItems.appendChild(div);
-
-        });
-
-    }
-
-    function searchProducts() {
-
-        let searchValue = document
-            .getElementById("search")
-            .value.toLowerCase();
-
-        let products = document.querySelectorAll(".product");
-
-        products.forEach(product => {
-
-            let productName =
-                product.getAttribute("data-name");
-
-            if (productName.includes(searchValue)) {
-                product.style.display = "block";
-            } else {
-                product.style.display = "none";
-            }
-
-        });
-
-    }
-
-    function orderWhatsApp() {
-
-        if (cart.length === 0) {
-            alert("Please add products to your cart first.");
-            return;
-        }
-
-        // REPLACE THIS WITH YOUR SHOP'S WHATSAPP NUMBER
-        let phoneNumber = "916005303993";
-
-        if (phoneNumber.includes("X")) {
-            alert(
-                "Please add your WhatsApp number in the website code first."
-            );
-            return;
-        }
-
-        let message = "Hello Ajaz Electrical Shop Watergam!%0A";
-        message += "I want to order the following products:%0A%0A";
-
-        cart.forEach(item => {
-            message += item.name + " - Quantity: "
-                + item.quantity + "%0A";
-        });
-
-        message += "%0APlease tell me the prices.";
-
-        let url = "https://wa.me/" + phoneNumber
-            + "?text=" + message;
-
-        window.open(url, "_blank");
-
-    }
-
-</script>
-    <!-- WhatsApp Button -->
-<a href="https://wa.me/916005303993"
-   target="_blank"
-   style="position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold;">
-   Chat on WhatsApp
-</a>
-<!-- Call Now Button -->
-<a href="tel:+916005303993"
-   style="position:fixed; bottom:85px; right:20px; background:#007bff; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold; z-index:999;">
-   📞 Call Now
-</a>
-    <!-- Call Now Button -->
-<a href="tel:+916005303993"
-   style="position:fixed; bottom:85px; right:20px; background:#007bff; color:white; padding:15px 20px; border-radius:50px; text-decoration:none; font-weight:bold; z-index:999;">
-   📞 Call Now
-</a>
-<!-- Google Maps Location -->
-<a href="https://www.google.com/maps/search/?api=1&query=Ajaz+Electrical+Engg+Shop+Watergam+Handwara"
-   target="_blank"
-   style="display:block; background:#f59e0b; color:black; padding:15px; text-align:center; border-radius:10px; text-decoration:none; font-weight:bold; margin:20px;">
-   📍 Find Our Shop on Google Maps
-</a>
-<!-- Products Section -->
-<section style="padding:30px; text-align:center; background:#f3f4f6;">
-    <h2 style="color:#111827;">Our Electrical Products</h2>
-
-    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:15px;">
-
-        <div style="background:white; padding:20px; border-radius:10px;">
-            <h3>💡 LED Bulbs</h3>
-            <p>Energy Saving Lights</p>
-        </div>
-
-        <div style="background:white; padding:20px; border-radius:10px;">
-            <h3>🌀 Electric Fans</h3>
-            <p>Ceiling & Table Fans</p>
-        </div>
-
-        <div style="background:white; padding:20px; border-radius:10px;">
-            <h3>🔌 Switches</h3>
-            <p>Electrical Switches & Sockets</p>
-        </div>
-
-        <div style="background:white; padding:20px; border-radius:10px;">
-            <h3>⚡ Wires & Cables</h3>
-            <p>Quality Electrical Wires</p>
-        </div>
-
-        <div style="background:white; padding:20px; border-radius:10px;">
-            <h3>🔋 MCB & Fuse</h3>
-            <p>Electrical Safety Products</p>
-        </div>
-
-        <div style="background:white; padding:20px; border-radius:10px;">
-            <h3>🔧 Electrical Tools</h3>
-            <p>Tools for Electricians</p>
-        </div>
-
-    </div>
-</section>
-<!-- Product Search Bar -->
-<section style="text-align:center; padding:20px;">
-    <h2>🔍 Search Electrical Products</h2>
-
-    <input type="text" id="productSearch"
-           placeholder="Search bulbs, fans, wires..."
-           style="padding:12px; width:80%; max-width:400px;
-           border:2px solid #2563eb; border-radius:10px;">
-
-    <button onclick="searchProducts()"
-            style="padding:12px; background:#2563eb;
-            color:white; border:none; border-radius:10px;">
-        Search
-    </button>
-</section>
-
-<script>
-function searchProducts() {
-    let input = document.getElementById("productSearch").value.toLowerCase();
-
-    let products = document.querySelectorAll("section h3");
-
-    products.forEach(function(product) {
-        let card = product.parentElement;
-
-        if (product.innerText.toLowerCase().includes(input)) {
-            card.style.display = "block";
+        if(productName.includes(searchValue)) {
+            card.style.display = "";
         } else {
             card.style.display = "none";
         }
+
     });
-}
+
+});
+
+// WhatsApp Product Orders
+document.querySelectorAll(".order").forEach(function(button) {
+
+    button.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        let card = this.closest(".card");
+
+        let product = card.querySelector("h3").innerText;
+        let price = card.querySelector(".price").innerText;
+
+        let message = "Hello Ajaz Electrical Engg Shop Watergam, I want to enquire about " +
+                      product + ". Listed price: " + price;
+
+        let whatsappURL = "https://wa.me/916005303993?text=" +
+                          encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+
+    });
+
+});
+
 </script>
-</body>
-</html>
+
 </body>
 </html>
