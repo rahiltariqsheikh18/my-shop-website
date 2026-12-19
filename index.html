@@ -569,6 +569,39 @@
 
     </div>
 </section>
+<!-- Product Search Bar -->
+<section style="text-align:center; padding:20px;">
+    <h2>🔍 Search Electrical Products</h2>
+
+    <input type="text" id="productSearch"
+           placeholder="Search bulbs, fans, wires..."
+           style="padding:12px; width:80%; max-width:400px;
+           border:2px solid #2563eb; border-radius:10px;">
+
+    <button onclick="searchProducts()"
+            style="padding:12px; background:#2563eb;
+            color:white; border:none; border-radius:10px;">
+        Search
+    </button>
+</section>
+
+<script>
+function searchProducts() {
+    let input = document.getElementById("productSearch").value.toLowerCase();
+
+    let products = document.querySelectorAll("section h3");
+
+    products.forEach(function(product) {
+        let card = product.parentElement;
+
+        if (product.innerText.toLowerCase().includes(input)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
 </body>
 </html>
 </body>
