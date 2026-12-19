@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>ElectroShop | Home Appliances</title>
+    <title>Ajaz Electrical Shop Watergam</title>
 
     <style>
         * {
@@ -20,33 +20,44 @@
         }
 
         header {
-            background: #101d36;
+            background: #102a43;
             color: white;
             padding: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         header h1 {
-            color: #ffb703;
+            font-size: 26px;
+        }
+
+        header span {
+            color: #ffcc00;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin-left: 15px;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcc00;
         }
 
         .hero {
-            background: linear-gradient(120deg, #101d36, #1769aa);
+            background: linear-gradient(135deg, #102a43, #1d70a2);
             color: white;
             text-align: center;
-            padding: 70px 20px;
+            padding: 65px 20px;
         }
 
         .hero h2 {
-            font-size: 40px;
+            font-size: 38px;
             margin-bottom: 15px;
         }
 
@@ -56,97 +67,158 @@
         }
 
         .hero button {
-            background: #ffb703;
-            padding: 12px 25px;
+            background: #ffcc00;
+            color: #102a43;
             border: none;
-            border-radius: 6px;
+            padding: 14px 25px;
             font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
             cursor: pointer;
         }
 
-        .products {
+        .section {
             padding: 40px 20px;
             text-align: center;
         }
 
-        .products h2 {
+        .section h2 {
             font-size: 30px;
+            margin-bottom: 25px;
+            color: #102a43;
+        }
+
+        .search-box {
+            width: 90%;
+            max-width: 500px;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
             margin-bottom: 25px;
         }
 
-        #search {
-            padding: 12px;
-            width: 90%;
-            max-width: 400px;
-            margin-bottom: 30px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-        }
-
-        .product-container {
+        .products {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
+            gap: 20px;
             max-width: 1100px;
             margin: auto;
         }
 
         .product {
             background: white;
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px #00000010;
+            padding: 25px 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
         }
 
-        .product img {
-            width: 100%;
-            height: 170px;
-            object-fit: contain;
+        .product:hover {
+            transform: translateY(-5px);
+        }
+
+        .product .emoji {
+            font-size: 55px;
             margin-bottom: 15px;
         }
 
         .product h3 {
+            color: #102a43;
             margin-bottom: 10px;
         }
 
-        .price {
-            color: #1769aa;
-            font-size: 22px;
-            font-weight: bold;
-            margin: 15px 0;
+        .product p {
+            color: #666;
+            margin-bottom: 15px;
         }
 
         .product button {
-            background: #168447;
+            background: #102a43;
             color: white;
             border: none;
-            padding: 12px;
-            width: 100%;
-            border-radius: 7px;
+            padding: 11px 18px;
+            border-radius: 5px;
             cursor: pointer;
-            font-size: 15px;
         }
 
         .product button:hover {
-            background: #116936;
+            background: #1d70a2;
+        }
+
+        .cart {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        #cartItems {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .cart-item {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .order-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact {
+            background: #e5edf5;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: #102a43;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            font-size: 17px;
+            margin: 12px;
         }
 
         footer {
-            background: #101d36;
+            background: #102a43;
             color: white;
             text-align: center;
-            padding: 25px;
-            margin-top: 40px;
+            padding: 20px;
         }
 
         @media (max-width: 600px) {
             header {
                 flex-direction: column;
-                gap: 15px;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 22px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
             }
 
             .hero h2 {
-                font-size: 30px;
+                font-size: 28px;
             }
         }
     </style>
@@ -154,146 +226,289 @@
 
 <body>
 
-    <header>
-        <h1>ElectroShop ⚡</h1>
+<header>
+    <h1>⚡ Ajaz <span>Electrical Shop</span></h1>
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#products">Products</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#cart">Cart</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <section class="hero" id="home">
-        <h2>Welcome to ElectroShop</h2>
+<section class="hero" id="home">
+    <h2>Welcome to Ajaz Electrical Shop</h2>
 
-        <p>
-            Your trusted shop for electrical and electronic appliances.
-        </p>
+    <p>
+        Your Trusted Electrical Shop in Watergam
+    </p>
 
-        <button onclick="document.getElementById('products').scrollIntoView()">
-            Explore Products
-        </button>
-    </section>
+    <p>
+        Quality Electrical Products for Your Home and Business
+    </p>
 
-    <section class="products" id="products">
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Explore Products
+    </button>
+</section>
 
-        <h2>Our Products</h2>
+<section class="section" id="products">
 
-        <input
-            type="text"
-            id="search"
-            placeholder="Search products..."
-            oninput="searchProducts()"
-        >
+    <h2>Our Electrical Products</h2>
 
-        <div class="product-container" id="productContainer">
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="Search electrical products..."
+        oninput="searchProducts()"
+    >
 
-            <div class="product" data-name="geyser">
-                <img src="https://placehold.co/300x200?text=Geyser"
-                     alt="Geyser">
+    <div class="products" id="productList">
 
-                <h3>Geyser</h3>
-
-                <p>Electric Water Heater</p>
-
-                <div class="price">₹4,500</div>
-
-                <button onclick="orderProduct('Geyser')">
-                    Order on WhatsApp
-                </button>
-            </div>
-
-            <div class="product" data-name="blower">
-                <img src="https://placehold.co/300x200?text=Blower"
-                     alt="Room Blower">
-
-                <h3>Room Blower</h3>
-
-                <p>Room Heating Appliance</p>
-
-                <div class="price">₹1,800</div>
-
-                <button onclick="orderProduct('Room Blower')">
-                    Order on WhatsApp
-                </button>
-            </div>
-
-            <div class="product" data-name="heater">
-                <img src="https://placehold.co/300x200?text=Heater"
-                     alt="Room Heater">
-
-                <h3>Room Heater</h3>
-
-                <p>Electric Room Heater</p>
-
-                <div class="price">₹2,000</div>
-
-                <button onclick="orderProduct('Room Heater')">
-                    Order on WhatsApp
-                </button>
-            </div>
-
-            <div class="product" data-name="fan">
-                <img src="https://placehold.co/300x200?text=Fan"
-                     alt="Electric Fan">
-
-                <h3>Electric Fan</h3>
-
-                <p>Home Cooling Appliance</p>
-
-                <div class="price">₹1,500</div>
-
-                <button onclick="orderProduct('Electric Fan')">
-                    Order on WhatsApp
-                </button>
-            </div>
-
+        <div class="product" data-name="led lights bulbs">
+            <div class="emoji">💡</div>
+            <h3>LED Lights & Bulbs</h3>
+            <p>Energy-efficient lighting solutions.</p>
+            <button onclick="addToCart('LED Lights & Bulbs')">
+                Add to Cart
+            </button>
         </div>
-    </section>
 
-    <footer id="contact">
-        <h2>ElectroShop ⚡</h2>
+        <div class="product" data-name="electric fans ceiling">
+            <div class="emoji">🌀</div>
+            <h3>Electric Fans</h3>
+            <p>Ceiling and other electric fans.</p>
+            <button onclick="addToCart('Electric Fans')">
+                Add to Cart
+            </button>
+        </div>
 
-        <p>Electrical & Electronic Appliances</p>
+        <div class="product" data-name="electrical wires cables">
+            <div class="emoji">🔌</div>
+            <h3>Wires & Cables</h3>
+            <p>Electrical wiring and cables.</p>
+            <button onclick="addToCart('Wires & Cables')">
+                Add to Cart
+            </button>
+        </div>
 
-        <p>Contact us for product availability and orders.</p>
+        <div class="product" data-name="switches sockets">
+            <div class="emoji">🔘</div>
+            <h3>Switches & Sockets</h3>
+            <p>Home electrical switches and sockets.</p>
+            <button onclick="addToCart('Switches & Sockets')">
+                Add to Cart
+            </button>
+        </div>
 
-        <p>© 2026 ElectroShop. All Rights Reserved.</p>
-    </footer>
+        <div class="product" data-name="mcb circuit breakers">
+            <div class="emoji">⚡</div>
+            <h3>MCB & Circuit Breakers</h3>
+            <p>Electrical protection products.</p>
+            <button onclick="addToCart('MCB & Circuit Breakers')">
+                Add to Cart
+            </button>
+        </div>
 
-    <script>
+        <div class="product" data-name="extension boards">
+            <div class="emoji">🔋</div>
+            <h3>Extension Boards</h3>
+            <p>Power extension boards.</p>
+            <button onclick="addToCart('Extension Boards')">
+                Add to Cart
+            </button>
+        </div>
 
-        function searchProducts() {
-            let input = document.getElementById("search").value.toLowerCase();
+        <div class="product" data-name="holders">
+            <div class="emoji">💡</div>
+            <h3>Bulb Holders</h3>
+            <p>Different types of electrical holders.</p>
+            <button onclick="addToCart('Bulb Holders')">
+                Add to Cart
+            </button>
+        </div>
 
-            let products = document.querySelectorAll(".product");
+        <div class="product" data-name="electrical accessories">
+            <div class="emoji">🧰</div>
+            <h3>Electrical Accessories</h3>
+            <p>Various electrical accessories.</p>
+            <button onclick="addToCart('Electrical Accessories')">
+                Add to Cart
+            </button>
+        </div>
 
-            products.forEach(function(product) {
-                let name = product.getAttribute("data-name");
+    </div>
 
-                if (name.includes(input)) {
-                    product.style.display = "block";
-                } else {
-                    product.style.display = "none";
-                }
+</section>
+
+<section class="section" id="cart">
+
+    <h2>🛒 Your Shopping Cart</h2>
+
+    <div class="cart">
+
+        <h3>Selected Products</h3>
+
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <button class="order-btn" onclick="orderWhatsApp()">
+            Order on WhatsApp
+        </button>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h2>Contact Ajaz Electrical Shop</h2>
+
+    <p>📍 Location: Watergam, Jammu & Kashmir</p>
+
+    <p>⚡ Shop Name: Ajaz Electrical Shop Watergam</p>
+
+    <p>🛍️ Visit our shop for electrical products.</p>
+
+    <p>📞 Contact us for product prices and availability.</p>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Ajaz Electrical Shop Watergam
+    </p>
+
+    <p>
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+    let cart = [];
+
+    function addToCart(productName) {
+
+        let existingProduct = cart.find(
+            item => item.name === productName
+        );
+
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({
+                name: productName,
+                quantity: 1
             });
         }
 
-        function orderProduct(productName) {
+        displayCart();
 
-            // Replace with your shop WhatsApp number
-            let phone = "91XXXXXXXXXX";
+        alert(productName + " added to your cart!");
+    }
 
-            let message = "Hello, I want to order " + productName;
+    function displayCart() {
 
-            let url = "https://wa.me/" + phone +
-                      "?text=" + encodeURIComponent(message);
+        let cartItems = document.getElementById("cartItems");
 
-            window.open(url, "_blank");
+        if (cart.length === 0) {
+            cartItems.innerHTML = "Your cart is empty.";
+            return;
         }
 
-    </script>
+        cartItems.innerHTML = "";
+
+        cart.forEach((item, index) => {
+
+            let div = document.createElement("div");
+
+            div.className = "cart-item";
+
+            let name = document.createElement("span");
+            name.textContent =
+                item.name + " × " + item.quantity;
+
+            let removeButton = document.createElement("button");
+            removeButton.textContent = "Remove";
+
+            removeButton.onclick = function() {
+                cart.splice(index, 1);
+                displayCart();
+            };
+
+            div.appendChild(name);
+            div.appendChild(removeButton);
+
+            cartItems.appendChild(div);
+
+        });
+
+    }
+
+    function searchProducts() {
+
+        let searchValue = document
+            .getElementById("search")
+            .value.toLowerCase();
+
+        let products = document.querySelectorAll(".product");
+
+        products.forEach(product => {
+
+            let productName =
+                product.getAttribute("data-name");
+
+            if (productName.includes(searchValue)) {
+                product.style.display = "block";
+            } else {
+                product.style.display = "none";
+            }
+
+        });
+
+    }
+
+    function orderWhatsApp() {
+
+        if (cart.length === 0) {
+            alert("Please add products to your cart first.");
+            return;
+        }
+
+        // REPLACE THIS WITH YOUR SHOP'S WHATSAPP NUMBER
+        let phoneNumber = "916005303993";
+
+        if (phoneNumber.includes("X")) {
+            alert(
+                "Please add your WhatsApp number in the website code first."
+            );
+            return;
+        }
+
+        let message = "Hello Ajaz Electrical Shop Watergam!%0A";
+        message += "I want to order the following products:%0A%0A";
+
+        cart.forEach(item => {
+            message += item.name + " - Quantity: "
+                + item.quantity + "%0A";
+        });
+
+        message += "%0APlease tell me the prices.";
+
+        let url = "https://wa.me/" + phoneNumber
+            + "?text=" + message;
+
+        window.open(url, "_blank");
+
+    }
+
+</script>
 
 </body>
 </html>
